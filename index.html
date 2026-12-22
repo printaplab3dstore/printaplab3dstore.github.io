@@ -255,6 +255,9 @@ img { display: block; width: 100%; }
 }
 .catalog-card:nth-child(-n+2) .catalog-card-image { aspect-ratio: 1.93; }
 .catalog-card-image img { height: 100%; object-fit: cover; transition: transform .35s ease; }
+.caldero-photo { position: relative; }
+.caldero-photo::before { content: ""; position: absolute; inset: -20px; background: url("assets/caldero-3en1.webp") center / cover; filter: blur(16px) brightness(.65); }
+.caldero-photo img { position: relative; width: 100%; object-fit: contain; }
 @media (hover: hover) { .catalog-card:hover img { transform: scale(1.04); } }
 .catalog-card-body { padding: clamp(14px, 2vw, 23px); display: flex; flex: 1; flex-direction: column; gap: 8px; }
 .catalog-card-title, .tool-card-title { font-size: clamp(1.13rem, 2vw, 1.5rem); line-height: 1.18; letter-spacing: -.035em; }
@@ -538,17 +541,17 @@ body:has(.coqui-dialog[open]) { overflow: hidden; }
                     </div>
                 </article>
 
-                <!-- Limber de Coco + Taza Moka -->
+                <!-- Caldero Boricua 3 en 1 -->
                 <article class="catalog-card">
-                    <div class="catalog-card-image">
-                        <img src="https://raw.githubusercontent.com/printaplab3dstore/Stlmoldegenerador/main/img/limber.jpg" 
-                             alt="Limber de Coco y Taza Moka Boricua con Patitas Articuladas" 
+                    <div class="catalog-card-image caldero-photo">
+                        <img src="assets/caldero-3en1.webp" 
+                             alt="Caldero Boricua 3 en 1 con bandera de Puerto Rico, tres adaptadores, dos latas y una botella" 
                              loading="lazy" decoding="async">
                     </div>
                     <div class="catalog-card-body">
-                        <h3 class="catalog-card-title" data-i18n="productTitle1">Limber de Coco + Taza Moka</h3>
-                        <p class="catalog-card-desc" data-i18n="productDesc1">Combo boricua con un clásico limber de coco y una taza moka, ambos con patitas articuladas impresas en una sola pieza. Sin soportes.</p>
-                        <a href="https://cults3d.com/es/modelo-3d/casa/limber-de-coco-taza-moka-boricua-con-patitas-articuladas-combo-para-impre" 
+                        <h3 class="catalog-card-title" data-i18n="productTitle1">Caldero Boricua 3 en 1</h3>
+                        <p class="catalog-card-desc" data-i18n="productDesc1">Del fogón a la mesa, con la bandera de Puerto Rico y su pava jíbara. Un solo portalatas para latas regulares y slim de 12 oz y botellas compatibles.</p>
+                        <a href="https://cults3d.com/es/modelo-3d/variado/caldero-boricua-3-en-1-portalatas-con-pava-jibara" 
                            target="_blank" rel="noopener" 
                            class="catalog-card-cta">
                             <span data-i18n="viewModel">Ver modelo</span>
@@ -991,12 +994,12 @@ body:has(.coqui-dialog[open]) { overflow: hidden; }
     "guide": "FDM guide",
     "course": "Bambu FDM course",
     "productTitle0": "Garita Can Holder",
-    "productTitle1": "Coconut Limber + Moka Pot",
+    "productTitle1": "3-in-1 Caldero Boricua",
     "productTitle2": "Articulated Coquí Set",
     "productTitle3": "Puerto Rican Kitchen Set",
     "productTitle4": "Coquí LED Lamp",
     "productDesc0": "A can holder inspired by the sentry boxes of Old San Juan, with a handle, a lid with a straw opening, and the Puerto Rican flag.",
-    "productDesc1": "A classic Puerto Rican coconut limber and a moka pot with articulated feet. Each prints in one piece without supports.",
+    "productDesc1": "Inspired by the traditional Puerto Rican cooking pot, this holder features the island’s flag and a pava jíbara. Fits regular and slim 12 oz cans and compatible bottles.",
     "productDesc2": "Articulated figures of the iconic Puerto Rican coquí, with movable joints.",
     "productDesc3": "A Puerto Rican kitchen set with a moka pot and a rice cooker, both with articulated feet.",
     "productDesc4": "A decorative Puerto Rican coquí lamp with an articulated design that prints without supports."
@@ -1029,6 +1032,9 @@ body:has(.coqui-dialog[open]) { overflow: hidden; }
             button.textContent = inEnglish ? 'ES' : 'EN';
             button.setAttribute('aria-label', inEnglish ? 'Cambiar a español' : 'Switch to English');
             document.querySelector('.site-nav').setAttribute('aria-label', inEnglish ? 'Main navigation' : 'Navegación principal');
+            document.querySelector('.caldero-photo img').alt = inEnglish
+                ? 'Caldero Boricua with the Puerto Rican flag, three adapters, two cans and a bottle'
+                : 'Caldero Boricua 3 en 1 con bandera de Puerto Rico, tres adaptadores, dos latas y una botella';
             document.getElementById('garita-demo').setAttribute('aria-label', inEnglish
                 ? 'How to use the Garita de San Juan with a can and a bottle'
                 : 'Cómo usar la Garita de San Juan con lata y botella');
@@ -1467,4 +1473,5 @@ www.printaplab3dstore.com
     </script>
 </body>
 </html>
+
 
